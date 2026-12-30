@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="ball" cx=".32" cy=".24" r=".76">
+      <stop stop-color="#ff9783"/><stop offset=".29" stop-color="#ff5038"/><stop offset=".6" stop-color="#ee1e1b"/><stop offset=".9" stop-color="#ad071b"/><stop offset="1" stop-color="#ff6a26"/>
+    </radialGradient>
+    <linearGradient id="trail" x1="4" x2="57" y1="55" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ed7e17"/><stop offset=".48" stop-color="#ffcc4d"/><stop offset=".92" stop-color="#fff3ac"/>
+    </linearGradient>
+  </defs>
+  <path d="M4 38Q26 65 60 24Q41 65 11 52Z" fill="#954112"/>
+  <path d="M1 32Q24 62 62 22Q43 62 8 49Z" fill="url(#trail)"/>
+  <path d="M18 56Q36 58 54 42Q40 62 25 60Z" fill="#ffba36"/>
+  <circle cx="32" cy="23" r="17.5" fill="url(#ball)"/>
+  <ellipse cx="26" cy="15" rx="5.6" ry="3.6" transform="rotate(-35 26 15)" fill="#fff9e6"/>
+  <circle cx="34" cy="11" fill="#fffbcf" r="1.65"/>
+  <path d="M8 14Q9 20 14 21Q9 22 8 28Q7 22 2 21Q7 20 8 14" fill="#ffdc61"/>
+  <path d="M54 3Q55 7 59 8Q55 9 54 13Q53 9 49 8Q53 7 54 3" fill="#ffec91"/>
+</svg>

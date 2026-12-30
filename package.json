@@ -1,0 +1,38 @@
+{
+  "name": "tiltwood",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "check": "vp check",
+    "lint": "vp lint",
+    "test": "vp test run",
+    "test:e2e": "vp build --outDir .local/e2e-build && e2e run",
+    "dev:phone": "vp dev --mode phone --host 0.0.0.0",
+    "format": "vp fmt",
+    "typecheck": "vp check --no-lint --no-fmt"
+  },
+  "dependencies": {
+    "@fontsource-variable/fredoka": "^6.0.0",
+    "@fontsource-variable/nunito": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@chungwei/oxlint-config": "0.5.0",
+    "@e2e-dev/core": "0.26.1",
+    "@types/chrome-remote-interface": "^0.34.1",
+    "@types/node": "^26.6.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "chrome-launcher": "^1.2.3",
+    "chrome-remote-interface": "^0.34.0",
+    "e2e": "0.26.1",
+    "typescript": "^7.1.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "packageManager": "pnpm@12.31.0"
+}

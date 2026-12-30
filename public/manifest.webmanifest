@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Tiltwood – Marble Maze",
+  "short_name": "Tiltwood",
+  "description": "Roll a marble through 100 wooden mazes. Collect the stars and avoid the traps.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#031831",
+  "theme_color": "#031831",
+  "icons": [
+    { "src": "tiltwood-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "tiltwood-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "tiltwood-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

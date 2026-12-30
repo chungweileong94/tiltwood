@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#031831" />
+    <meta
+      name="description"
+      content="Tilt your phone to roll a marble through a wooden labyrinth. Catch stars, dodge traps and reach the flag in 100 ever-changing mazes."
+    />
+    <meta name="apple-mobile-web-app-title" content="Tiltwood" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/tiltwood-180.png" />
+    <link rel="icon" href="/marble.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/maple.webp" />
+    <title>Tiltwood – Marble Maze</title>
+  </head>
+  <body inert>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#fff59b" />
+          <stop offset=".51" stop-color="#ffcd36" />
+          <stop offset="1" stop-color="#ed8614" />
+        </linearGradient>
+      </defs>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path
+          d="M10.8 2.6a1.35 1.35 0 0 1 2.4 0l2.5 5.1 5.55.82c1.1.16 1.53 1.51.74 2.28l-4.03 3.93.96 5.53c.19 1.1-.96 1.93-1.94 1.42L12 19.05l-4.98 2.63c-.98.51-2.13-.32-1.94-1.42l.96-5.53-4.03-3.93a1.34 1.34 0 0 1 .74-2.28l5.55-.82Z"
+        />
+      </symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke-width="1"
+          d="M3 8h3l5-4a.7.7 0 0 1 1.17.53v14.94A.7.7 0 0 1 11 20l-5-4H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"
+        />
+        <path d="M16 8a6.4 6.4 0 0 1 0 8m3.5-11a10.5 10.5 0 0 1 0 14" />
+      </symbol>
+      <symbol id="i-silent" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke-width="1"
+          d="M3 8h3l5-4a.7.7 0 0 1 1.17.53v14.94A.7.7 0 0 1 11 20l-5-4H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"
+        />
+        <path d="m16 9 6 6m0-6-6 6" />
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <path
+          d="m10 2-.45 2.35-2.02.86-2.02-1.32-2.6 2.82 1.36 1.86-.72 2.03L1.5 11v3l2.24.5.82 1.94-1.21 1.88 2.59 2.37 1.82-1.19 2.04.74.44 2h3.53l.48-2 2.05-.83 1.93 1.17 2.46-2.55-1.3-1.87.82-1.97 2.29-.52v-3.48l-2.29-.47-.88-2.04 1.22-1.91-2.44-2.49-1.99 1.27-2.03-.8L13.62 2Z"
+        />
+        <circle cx="12" cy="12.15" r="3.5" />
+      </symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24">
+        <circle cx="12" cy="14" r="8.5" />
+        <path d="M12 14l2.8-4M10 1.8h4M12 2v3m6 2 1.7-1.7" />
+      </symbol>
+      <symbol id="i-levels" viewBox="0 0 24 24">
+        <g fill="currentColor" stroke="none">
+          <rect x="2" y="2" width="8.5" height="8.5" rx="2.2" />
+          <rect x="13.5" y="2" width="8.5" height="8.5" rx="2.2" />
+          <rect x="2" y="13.5" width="8.5" height="8.5" rx="2.2" />
+          <rect x="13.5" y="13.5" width="8.5" height="8.5" rx="2.2" />
+        </g>
+      </symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24">
+        <path d="M3.2 9a9 9 0 1 1 .93 8.3M3.2 3.2V9h5.9" />
+      </symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24">
+        <path
+          d="M2 6h2.6c5.5 0 8.2 12 13.7 12H22m-3.3-3.5L22.1 18l-3.4 3.4M2 18h2.6q2.9 0 5.1-3.4M14 9.3Q16.4 6 18.4 6H22m-3.3-3.4L22.1 6l-3.4 3.5"
+        />
+      </symbol>
+      <symbol id="i-tilt" viewBox="0 0 24 24">
+        <g transform="rotate(19 12 12)">
+          <rect x="6.5" y="2" width="11" height="20" rx="2.5" />
+          <path d="M11 18.7h2" />
+        </g>
+        <path d="M3 6Q1 9 1.5 12M21 18q2-3 1.5-6" />
+      </symbol>
+      <symbol id="i-ice" viewBox="0 0 24 24">
+        <path
+          d="M12 2v20M9 4l3 3 3-3M9 20l3-3 3 3M3.34 7l17.32 10M3.6 10.6 7.7 9.5 6.6 5.4M17.4 18.6l-1.1-4.1 4.1-1.1M3.34 17 20.66 7M3.6 13.4l4.1 1.1-1.1 4.1M17.4 5.4l-1.1 4.1 4.1 1.1"
+        />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+    </svg>
+    <header>
+      <div class="brand">
+        <img src="/marble.svg" alt="" width="54" height="54" /><span>Tiltwood</span>
+      </div>
+      <nav aria-label="Game options">
+        <button type="button" class="round" id="sound" aria-label="Mute sound">
+          <svg><use href="#i-sound" /></svg>
+        </button>
+        <button type="button" class="round" id="settings" aria-label="Settings">
+          <svg><use href="#i-settings" /></svg>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="status" aria-label="Current level">
+        <div class="timer">
+          <svg><use href="#i-timer" /></svg><span id="timer">00:00</span>
+        </div>
+        <h1 id="level">Level 1</h1>
+        <div class="stars" id="stars" aria-label="0 of 3 stars">
+          <svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg
+          ><svg><use href="#i-star" /></svg>
+        </div>
+      </section>
+      <div class="stage">
+        <canvas
+          id="board"
+          aria-label="Wooden maze. Roll from the top left to the checkered flag at the bottom right. Avoid red holes."
+          role="img"
+        ></canvas>
+      </div>
+      <div class="controls">
+        <button type="button" id="levels">
+          <svg><use href="#i-levels" /></svg>Levels
+        </button>
+        <button type="button" id="restart">
+          <svg><use href="#i-restart" /></svg>Restart
+        </button>
+        <button type="button" id="shuffle">
+          <svg><use href="#i-shuffle" /></svg>New maze
+        </button>
+      </div>
+      <div class="guide">
+        <div class="keyboard">
+          <span class="keys" aria-label="Arrow keys"
+            ><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></span
+          >
+          or drag to roll
+        </div>
+        <div class="touch">
+          <div class="tilt-row">
+            <button type="button" class="primary" id="tilt">
+              <svg><use href="#i-tilt" /></svg><span id="tilt-label">Enable tilt</span>
+            </button>
+            <button type="button" class="round" id="tilt-off" aria-label="Turn off tilt" hidden>
+              <svg><use href="#i-close" /></svg>
+            </button>
+          </div>
+          <span id="tip">or drag anywhere to roll</span>
+        </div>
+      </div>
+    </main>
+    <div id="stick" hidden><div></div></div>
+    <div id="toast" role="status" hidden></div>
+    <dialog id="panel" aria-labelledby="panel-title"></dialog>
+    <script src="/src/main.ts" type="module"></script>
+  </body>
+</html>
